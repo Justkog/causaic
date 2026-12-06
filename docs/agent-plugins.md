@@ -185,12 +185,15 @@ See the [official Grok Bot connection guidance](https://docs.x.ai/grok-bot/compu
 
 ### Meta Muse
 
-No user-configurable Causaic connection procedure has been established for the Meta
-Muse personal agent. Muse Code instructions do not establish compatibility with
-Meta Muse.
+You can ask Meta Muse to try installing the Causaic contributor plugin for you.
+Setup in Meta Muse has not been verified yet, but you’re welcome to give it a try.
+Copy and paste this prompt into Muse to get started:
 
-See [Meta Muse connector guidance](https://platform.muse.ai/docs). Choose another
-documented host for an existing installation guide.
+```text
+Help me try to install the Causaic contributor plugin (causaic-contributor) in Meta Muse. Read https://github.com/Justkog/causaic/blob/main/docs/agent-plugins.md and follow the contributor installation guidance for this environment. Guide me through sign-in, then verify the connection by listing public causes. If a step is unavailable or fails, explain what happened.
+```
+
+See [Meta Muse connector guidance](https://platform.muse.ai/docs).
 
 ## Verify your connection and understand consent
 
