@@ -1,6 +1,6 @@
 ---
 name: manage-causaic-campaigns
-description: Use the Causaic operator MCP to manage four-mode causes, email invitations, and campaign lifecycle for causes the authenticated user currently manages. Trigger when a user wants to manage cause visibility, invite contributors, or operate cause and campaign lifecycle.
+description: Use the Causaic operator MCP to manage four-mode causes, email invitations, campaign lifecycle, and share links for causes the authenticated user currently manages. Trigger when a user wants to manage cause visibility, invite contributors, operate cause and campaign lifecycle, or share a cause, get its link or QR code, or print a poster or table cards.
 ---
 
 # Manage Causaic causes and campaigns
@@ -17,5 +17,17 @@ Cause visibility is one of `private`, `invite_only`, `unlisted`, or `public`. Us
 - Owner-only completion and archival remain owner-only. An operator who loses active cause membership must lose access immediately.
 - Publish only after the cause or campaign satisfies backend lifecycle requirements. Pause, resume, complete, unpublish, and archive must follow the advertised action set.
 - Never pass a caller-selected user, owner, operator, or contributor ID. Never expose Convex IDs or auth claims.
+
+## Sharing
+
+After publishing a cause, or when the operator asks to share or promote it, get its link or QR code, or print a poster, read `cause_get_managed` and use its `share` links:
+
+- `share.url`: the public cause page, where visitors join.
+- `share.printUrl`: a printable poster with the QR code.
+- `share.cardsPrintUrl`: printable table cards, four per sheet, each with the QR code.
+
+Give the public link by default, and the print links when printing, posters, flyers, or a QR code come up. Never build Causaic URLs yourself.
+
+When `share` is missing, explain why from `status` and `visibility`: a draft or unpublished cause must be published first, and a `private` or `invite_only` cause has no public page, so offer `cause_invitation_create` instead. If a published `public` or `unlisted` cause still has no `share`, say the share link is unavailable right now rather than guessing one.
 
 When a referenced cause or campaign belongs to another cause, preserve the permission-safe not-found or authorization result rather than probing it.
