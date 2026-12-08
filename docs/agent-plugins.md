@@ -185,13 +185,28 @@ See the [official Grok Bot connection guidance](https://docs.x.ai/grok-bot/compu
 
 ### Meta Muse
 
-You can ask Meta Muse to try installing the Causaic contributor plugin for you.
-Setup in Meta Muse has not been verified yet, but you’re welcome to give it a try.
-Copy and paste this prompt into Muse to get started:
+Meta Muse can set up Causaic for you. Copy this prompt into Muse. It connects
+Muse directly to the Causaic contributor server and installs the contributor
+skills.
 
 ```text
-Help me try to install the Causaic contributor plugin (causaic-contributor) in Meta Muse. Read https://github.com/Justkog/causaic/blob/main/docs/agent-plugins.md and follow the contributor installation guidance for this environment. Guide me through sign-in, then verify the connection by listing public causes. If a step is unavailable or fails, explain what happened.
+Set up Causaic contributor access natively in Meta Muse.
+
+Do not install the causaic-contributor plugin and do not use Codex, even though Codex is available on this machine. Muse cannot install plugins, and a Codex installation does not make Causaic available in Muse. Use Muse's own MCP connection and skills instead.
+
+1. Connect the Causaic contributor MCP server: https://befitting-chickadee-185.convex.site/mcp/contributor
+   The server uses OAuth with dynamic client registration (DCR), so no client ID is published, but Muse's MCP connection form requires one. Obtain a client ID through DCR and give it to me so I can paste it into the connection form. I will complete the Causaic sign-in myself.
+
+2. Install every skill from the causaic-contributor plugin in the Justkog/causaic GitHub repository as a native Muse skill. Copy each SKILL.md verbatim and skip Codex-specific files such as agents/openai.yaml.
+
+3. After I have connected and signed in, verify access by listing the public causes available on Causaic.
+
+If a step is unavailable or fails, stop and tell me which step is blocked instead of working around it.
 ```
+
+Muse will give you a client ID. Paste it into the client ID field of the
+Causaic connection form that Muse opens, then sign in with your Causaic
+account.
 
 See [Meta Muse connector guidance](https://platform.muse.ai/docs).
 
