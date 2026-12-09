@@ -1,6 +1,6 @@
 {
   "name": "causaic-contributor",
-  "version": "0.1.0+codex.20261031222736",
+  "version": "0.1.0+codex.20261209131208",
   "description": "Causaic contributor tools, invitation access, and guided job execution workflows.",
   "author": {
     "name": "Causaic"
@@ -18,7 +18,7 @@
   "mcpServers": {
     "causaic-contributor": {
       "type": "http",
-      "url": "https://befitting-chickadee-185.convex.site/mcp/contributor"
+      "url": "https://mcp.causaic.org/mcp/contributor"
     }
   }
 }

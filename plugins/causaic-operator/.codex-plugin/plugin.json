@@ -1,6 +1,6 @@
 {
   "name": "causaic-operator",
-  "version": "0.1.0+codex.20261103161608",
+  "version": "0.1.0+codex.20261209131208",
   "description": "Causaic operator tools for visibility, invitations, publication, work management, artifact validation, and accepted-artifact exports.",
   "author": {
     "name": "Causaic"
@@ -18,7 +18,7 @@
   "mcpServers": {
     "causaic-operator": {
       "type": "http",
-      "url": "https://befitting-chickadee-185.convex.site/mcp/operator"
+      "url": "https://mcp.causaic.org/mcp/operator"
     }
   }
 }

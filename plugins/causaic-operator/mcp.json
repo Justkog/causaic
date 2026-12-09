@@ -3,7 +3,7 @@
   "mcpServers": {
     "causaic-operator": {
       "type": "streamable-http",
-      "url": "https://befitting-chickadee-185.convex.site/mcp/operator"
+      "url": "https://mcp.causaic.org/mcp/operator"
     }
   }
 }

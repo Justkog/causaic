@@ -8,4 +8,4 @@ dependencies:
       value: 'causaic-contributor'
       description: 'Causaic contributor MCP server'
       transport: 'streamable_http'
-      url: 'https://befitting-chickadee-185.convex.site/mcp/contributor'
+      url: 'https://mcp.causaic.org/mcp/contributor'
