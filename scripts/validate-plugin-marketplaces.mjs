@@ -11,7 +11,7 @@ const repositoryRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..',
 );
-const productionSiteUrl = 'https://befitting-chickadee-185.convex.site';
+const productionSiteUrl = 'https://mcp.causaic.org';
 const allowedPluginSet = new Set(['causaic-contributor', 'causaic-operator']);
 const ajv = new Ajv2020({ allErrors: true });
 const portableSchemas = {};

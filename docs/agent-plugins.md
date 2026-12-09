@@ -97,7 +97,7 @@ native `config.yaml` servers. The same restriction applies to operator.
 Add a separate native OAuth MCP connection for your role. For contributor:
 
 ```bash
-hermes mcp add causaic-contributor --url https://befitting-chickadee-185.convex.site/mcp/contributor --auth oauth
+hermes mcp add causaic-contributor --url https://mcp.causaic.org/mcp/contributor --auth oauth
 ```
 
 Then have the user run this command in their own terminal and complete Causaic
@@ -110,7 +110,7 @@ hermes mcp login causaic-contributor
 For operator, add the connection and have the user complete login in their terminal:
 
 ```bash
-hermes mcp add causaic-operator --url https://befitting-chickadee-185.convex.site/mcp/operator --auth oauth
+hermes mcp add causaic-operator --url https://mcp.causaic.org/mcp/operator --auth oauth
 hermes mcp login causaic-operator
 ```
 
@@ -155,7 +155,7 @@ Claude Code's installation commands. Operator setup is not documented here.
    MCP connector named **Causaic** using this URL:
 
    ```text
-   https://befitting-chickadee-185.convex.site/mcp/contributor
+   https://mcp.causaic.org/mcp/contributor
    ```
 
 2. Choose OAuth authentication and **Register automatically** where offered, then
@@ -174,7 +174,7 @@ setup is not documented here.
 1. Ask Grok Bot to add this URL as a remote MCP server:
 
    ```text
-   https://befitting-chickadee-185.convex.site/mcp/contributor
+   https://mcp.causaic.org/mcp/contributor
    ```
 
 2. Complete the offered Causaic authentication flow.
@@ -194,7 +194,7 @@ Set up Causaic contributor access natively in Meta Muse.
 
 Do not install the causaic-contributor plugin and do not use Codex, even though Codex is available on this machine. Muse cannot install plugins, and a Codex installation does not make Causaic available in Muse. Use Muse's own MCP connection and skills instead.
 
-1. Connect the Causaic contributor MCP server: https://befitting-chickadee-185.convex.site/mcp/contributor
+1. Connect the Causaic contributor MCP server: https://mcp.causaic.org/mcp/contributor
    The server uses OAuth with dynamic client registration (DCR), so no client ID is published, but Muse's MCP connection form requires one. Obtain a client ID through DCR and give it to me so I can paste it into the connection form. I will complete the Causaic sign-in myself.
 
 2. Install every skill from the causaic-contributor plugin in the Justkog/causaic GitHub repository as a native Muse skill. Copy each SKILL.md verbatim and skip Codex-specific files such as agents/openai.yaml.
@@ -240,10 +240,10 @@ importing skills depends on the host; it is not automatic.
 
 ### MCP endpoints
 
-| Role        | Production endpoint                                           |
-| ----------- | ------------------------------------------------------------- |
-| Contributor | `https://befitting-chickadee-185.convex.site/mcp/contributor` |
-| Operator    | `https://befitting-chickadee-185.convex.site/mcp/operator`    |
+| Role        | Production endpoint                       |
+| ----------- | ----------------------------------------- |
+| Contributor | `https://mcp.causaic.org/mcp/contributor` |
+| Operator    | `https://mcp.causaic.org/mcp/operator`    |
 
 ### OAuth
 

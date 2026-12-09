@@ -8,4 +8,4 @@ dependencies:
       value: 'causaic-operator'
       description: 'Causaic operator MCP server'
       transport: 'streamable_http'
-      url: 'https://befitting-chickadee-185.convex.site/mcp/operator'
+      url: 'https://mcp.causaic.org/mcp/operator'
