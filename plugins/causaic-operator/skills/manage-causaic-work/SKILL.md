@@ -13,6 +13,8 @@ Inspect current state and backend-derived `allowedActions` immediately before
 each mutation. Use the dependency tools only with same-campaign, non-self
 references and preserve cycle detection.
 
+Each `opportunity_publish` call (see `$publish-causaic-job`) creates its own workstream, named after the opportunity title, in the cause's default campaign unless a `campaignId` was passed. When several answers were wanted, that workstream is input-driven with one input and `maxJobsPerInput` equal to that number, so its jobs appear only as members start.
+
 For dataset-backed workstreams, preview representative items before ingestion,
 then ingest bounded batches using stable source-item keys. Previewing is
 read-only; ingestion persists ready or failed inputs, and ready inputs become

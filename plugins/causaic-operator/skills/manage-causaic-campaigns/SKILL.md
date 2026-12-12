@@ -16,6 +16,7 @@ Cause visibility is one of `private`, `invite_only`, `unlisted`, or `public`. Us
 - Confirm the target cause and email before creating or revoking an invitation; report that invitation changes do not join contributors automatically.
 - Owner-only completion and archival remain owner-only. An operator who loses active cause membership must lose access immediately.
 - Publish only after the cause or campaign satisfies backend lifecycle requirements. Pause, resume, complete, unpublish, and archive must follow the advertised action set.
+- A campaign named "Standalone opportunities" (or "Standalone opportunities 2", and so on) is the cause's default campaign, created and activated by `opportunity_publish`. Pausing it makes later `opportunity_publish` calls without a `campaignId` fail with `DEFAULT_CAMPAIGN_NOT_ACTIVE` until `campaign_activate` is called on it again, and completing or archiving it makes the next such call create a new one.
 - Never pass a caller-selected user, owner, operator, or contributor ID. Never expose Convex IDs or auth claims.
 
 ## Sharing
