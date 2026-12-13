@@ -1,13 +1,13 @@
 ---
 name: manage-causaic-campaigns
-description: Use the Causaic operator MCP to manage four-mode causes, email invitations, campaign lifecycle, and share links for causes the authenticated user currently manages. Trigger when a user wants to manage cause visibility, invite contributors, operate cause and campaign lifecycle, or share a cause, get its link or QR code, or print a poster or table cards.
+description: Use the Causaic operator MCP to run a cause, a club or a group and its campaigns. It covers who can see and join it (private, invite only, unlisted or public), email invitations, publishing, unpublishing or archiving a cause, activating, pausing, completing or archiving a campaign, and the cause's share link, QR code, poster and table cards. Trigger when an organizer wants to change who can see or join their cause, invite members, publish or unpublish a cause, start, pause or end a campaign, or share the cause. To create a new cause, use start-a-causaic-cause.
 ---
 
 # Manage Causaic causes and campaigns
 
-Use only operator tools and the authenticated operator’s current cause membership. Start with `causes_list_managed` or `campaigns_list`; use detail tools before consequential mutations. Pagination is `{ cursor?, limit? }`, default 20 and maximum 50.
+Use only operator tools and the authenticated operator’s current cause membership. Start with `causes_list_managed` or `campaigns_list`; use detail tools before consequential mutations. When the operator has no cause yet, or wants to create one, use `$start-a-causaic-cause`. Pagination is `{ cursor?, limit? }`, default 20 and maximum 50.
 
-Cause visibility is one of `private`, `invite_only`, `unlisted`, or `public`. Use `cause_invitations_list`, `cause_invitation_create`, and `cause_invitation_revoke` only for managed causes. Invitation create/revoke calls require a unique `requestId` and are safely retryable. Invitation grants are reusable and email-based; creating one does not join the recipient automatically. A slug is a routing identifier, not a secret, and unlisted access is not confidential.
+Cause visibility is one of `private`, `invite_only`, `unlisted`, or `public`. Use `cause_invitations_list`, `cause_invitation_create`, and `cause_invitation_revoke` only for managed causes. Invitation create/revoke calls require a unique `requestId` and are safely retryable. Invitation grants are reusable and email-based; creating one does not join the recipient automatically, and Causaic sends no email, so the operator has to tell each person to sign in to Causaic with that exact address. A slug is a routing identifier, not a secret, and unlisted access is not confidential.
 
 ## Rules
 

@@ -1,6 +1,6 @@
 ---
 name: validate-causaic-artifacts
-description: Use the Causaic operator MCP to inspect submitted artifacts, run workflow-pinned semantic validation, and apply permitted confirmed decisions. Trigger when a cause owner or operator wants to review, validate, accept, or reject contributed job output.
+description: Use the Causaic operator MCP to review what members submitted when the work has a review step. It covers listing the submissions that wait for a decision, inspecting one, running the validation pinned by the workflow, and accepting or rejecting it with the operator's confirmation. Trigger when a cause owner or operator wants to review, check, validate, accept or reject a submission. Answers to asks without a review step, every light ask included, need no review, so read them with read-causaic-answers.
 ---
 
 # Validate Causaic artifacts

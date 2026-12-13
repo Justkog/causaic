@@ -1,7 +1,7 @@
 interface:
   display_name: 'Export accepted Causaic artifacts'
-  short_description: 'List or export accepted Causaic artifacts.'
-  default_prompt: 'Use $export-accepted-artifacts to list or safely export accepted Causaic artifacts.'
+  short_description: 'Download every accepted answer or file at once.'
+  default_prompt: 'Use $export-accepted-artifacts to list or safely export the accepted answers of my Causaic cause.'
 dependencies:
   tools:
     - type: 'mcp'

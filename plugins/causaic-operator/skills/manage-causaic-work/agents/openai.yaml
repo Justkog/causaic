@@ -1,6 +1,6 @@
 interface:
   display_name: 'Manage published Causaic work'
-  short_description: 'Operate published Causaic campaigns and workstreams.'
+  short_description: 'Look after published asks, long tasks, and limits.'
   default_prompt: 'Use $manage-causaic-work to operate published Causaic work safely.'
 dependencies:
   tools:

@@ -1,0 +1,11 @@
+interface:
+  display_name: 'Start a Causaic cause'
+  short_description: 'Set up a cause for your club, team, or group.'
+  default_prompt: 'Use $start-a-causaic-cause to set up a Causaic cause for my group and send its members a first ask.'
+dependencies:
+  tools:
+    - type: 'mcp'
+      value: 'causaic-operator'
+      description: 'Causaic operator MCP server'
+      transport: 'streamable_http'
+      url: 'https://mcp.causaic.org/mcp/operator'

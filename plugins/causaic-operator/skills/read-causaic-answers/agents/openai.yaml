@@ -1,0 +1,11 @@
+interface:
+  display_name: 'Read the answers to a Causaic ask'
+  short_description: 'See who answered an ask and what they said.'
+  default_prompt: 'Use $read-causaic-answers to read what members answered to a Causaic ask.'
+dependencies:
+  tools:
+    - type: 'mcp'
+      value: 'causaic-operator'
+      description: 'Causaic operator MCP server'
+      transport: 'streamable_http'
+      url: 'https://mcp.causaic.org/mcp/operator'

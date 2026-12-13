@@ -1,6 +1,6 @@
 ---
 name: publish-causaic-job
-description: Use the Causaic operator MCP to publish one contribution opportunity in a single call with `opportunity_publish`, or to configure and publish manual or input-driven Causaic work step by step, including dataset-backed inventory and several independent jobs per input. Trigger when a user wants to ask members a question, ask for help or files, create contributor work, or make it available.
+description: Use the Causaic operator MCP to ask members something or to offer them work. One call to `opportunity_publish` publishes one ask, which can be a question or a poll, a call for help, a request for files, or one task, for one answer or many. A step by step sequence covers dataset-backed work, several jobs per input, pipelines, and work added to an existing workstream. Trigger when an organizer wants to ask members a question, ask whether they are in (a headcount or a poll), ask for help, volunteers or files, give a member a task with a due date, or create and publish contributor work.
 ---
 
 # Publish Causaic contributor work
@@ -22,6 +22,11 @@ still confirm what they send at submission. The answer is checked against the
 schema only, so there is no operator review to wait for.
 `workflows_list_selectable_versions` shows each version's `weight`. For a
 private workflow, see `$author-causaic-workflows` before choosing the weight.
+
+A long version reserves the job for the member who starts it until a due date
+that the operator sets on the job (`dueAt`, described below). It needs manual
+jobs: a workstream that pins a long version cannot be input-driven
+(`WORKSTREAM_LONG_REQUIRES_MANUAL_JOBS`).
 
 ## One opportunity in one call: `opportunity_publish`
 
@@ -66,11 +71,28 @@ Arguments:
   fails with `OPPORTUNITY_AVAILABILITY_WINDOW_UNSUPPORTED`. Tell the operator
   that an availability window needs a single answer, and ask whether to publish
   one answer with the window or several answers without it.
+- `dueAt` (timestamp in milliseconds, same format as `availableUntil`): the date
+  the member who starts the contribution holds it until. It is required when the
+  version is long and refused for any other version. It must be in the future,
+  at most 90 days ahead, and not before `availableFrom` or `availableUntil`. A
+  failed check returns `INVALID_JOB_INPUT` with `field: 'dueAt'`. Ask the
+  operator for the date and never choose it. A long version also needs an
+  `answersWanted` of 1: with more, the call fails with
+  `OPPORTUNITY_LONG_REQUIRES_SINGLE_ANSWER`, so for several members publish one
+  opportunity for each. A member who gives a long job back and takes it again
+  uses one start each time, so `maxStartsPerMember` can stop them.
 
 After the call, tell the operator what is now available: the title, how many
 answers are wanted, and the campaign (`campaign.name`; `campaign.created` is
-true when the tool just made the default campaign). Do not talk about jobs or
-workstreams unless the operator asks.
+true when the tool just made the default campaign). For a long opportunity, say
+the due date as well, and that the member who starts it holds it until then. Do
+not talk about jobs or workstreams unless the operator asks.
+
+Nothing notifies the operator when members answer. Tell them they can ask you
+for the answers at any time, and read them then with `$read-causaic-answers`,
+which shows each answer with the name of the member who gave it, when the
+member has one. Members can withdraw an answer while the ask is open, and
+correct one that has no files.
 
 Read `visibleToMembers` in the result. The call succeeds and the opportunity
 exists even when it is `false`, but members cannot see or start it yet.
@@ -139,11 +161,11 @@ Guide this sequence while re-reading each projection after a mutation:
 4. Follow the inventory branch:
    - dataset-backed input-driven: preview a representative item before activation; previewing persists nothing. Then activate the campaign and workstream and ingest bounded batches with stable source-item keys. Reuse a request ID only for an exact retry, and close intake with the final batch or `workstream_input_control` when appropriate.
    - upstream-backed input-driven: accepted artifacts synchronize automatically. Do not ingest them manually; use `workstream_input_control` with `retry_source_sync` only when `workstream_get` reports that the initial sync failed.
-   - manual: create a job draft with a unique `requestId`, using the workflow schema tools to construct valid input and validation parameters.
+   - manual: create a job draft with a unique `requestId`, using the workflow schema tools to construct valid input and validation parameters. For a long version, pass `dueAt` to `job_create_draft` (accepted only for a long version, `INVALID_JOB_INPUT` with `field: 'dueAt'` otherwise). `job_update_draft` replaces the whole draft, so an update that omits `dueAt` clears it: repeat it on every update. A draft made or edited in the web app has no `dueAt` field, and a web edit keeps the stored date, so set a long draft's date with `job_update_draft`. `job_duplicate` copies the date.
 5. Activate the campaign and workstream in the required order. For manual inventory, publish the job; for input-driven inventory, keep intake and source-sync state aligned with the desired ingestion flow.
 6. Use `jobs_list_managed` and `job_get_managed` for manual jobs or materialized input-backed jobs. For input-driven inventory, use the generation-input tools to verify readiness and rely on contributor opportunity discovery for the generated candidate inventory.
 
-Drafts are editable only in permitted states. Published jobs and workflow pins are immutable. Publication must be blocked for invalid input, expired availability, inactive campaign/workstream, unavailable workflow versions, inventory violations, unsafe active-run state, or any other backend rejection. Never pass a caller-selected operator or cause ID.
+Drafts are editable only in permitted states. Published jobs and workflow pins are immutable, except that `job_set_due_date` can move the due date of a published long job (see `$manage-causaic-work`). `job_publish` and `job_resume` check a long job's date again: it must still be in the future and at most 90 days ahead, or they fail with `INVALID_JOB_INPUT` and `field: 'dueAt'`. Publication must be blocked for invalid input, expired availability, inactive campaign/workstream, unavailable workflow versions, inventory violations, unsafe active-run state, or any other backend rejection. Never pass a caller-selected operator or cause ID.
 
 For later cap edits, inheritance resets, related-job inspection, or failed limit
 synchronization, use `$manage-causaic-work`. Cap edits require a draft or paused
