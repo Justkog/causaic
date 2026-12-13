@@ -1,6 +1,6 @@
 ---
 name: read-causaic-answers
-description: Use the Causaic operator MCP to read what members answered to an ask, a question, a poll, a call for help or a request for files. It covers how many answered, who, what each one said, the count per option, the offers of help and the files sent. Trigger when an organizer asks who answered or who said they are in, how many said yes, what members said or offered, for the results of a question or a poll, for the files people sent, or whether the answers changed since they last looked.
+description: Use the Causaic operator MCP to read what members answered to an ask, a question, a poll, a call for help or a request for files. It covers how many answered, who, who has not, what each one said, the count per option, the offers of help and the files sent. Trigger when an organizer asks who answered, who has not answered yet or who said they are in, how many said yes, what members said or offered, for the results of a question or a poll, for the files people sent, or whether the answers changed since they last looked.
 ---
 
 # Read the answers to a Causaic ask
@@ -18,7 +18,7 @@ Work that was set up step by step (see `$publish-causaic-job`) can hold many ask
 
 ## Count the answers
 
-Call `accepted_artifacts_list` with the scope `{ type: 'workstream', causeId, campaignId, workstreamId }`. Each item is one current answer. An answer its member withdrew is left out, and an answer its member changed appears once, in its latest form. Follow `nextCursor` until `done` is true, since a page can be sparse or empty. The number of items is the number of answers.
+Call `accepted_artifacts_list` with the scope `{ type: 'workstream', causeId, campaignId, workstreamId }`, `includeContent: true` and `limit: 50`. Each item is one current answer, with the member who gave it and the answer itself. An answer its member withdrew is left out, and an answer its member changed appears once, in its latest form. Follow `nextCursor` until `done` is true, since a page can be sparse or empty. The number of items is the number of answers.
 
 To say how many answers were wanted, read the ask itself:
 
@@ -31,15 +31,30 @@ This list holds accepted answers only. Work whose workflow has a review step wai
 
 ## Read what each member said
 
-For each item, call `artifact_get_for_validation` with the `causeId` and the item's `id`. Despite its name, it reads the accepted answers of a managed cause too. When a list item carries `attachmentMetadataUnavailable: true`, this call fails: say that this answer could not be read, and do not count it as having no files. Use from its result:
+Follow `nextCursor` until `done` is true. Each list item holds the answer and the member who gave it:
 
-- `artifact.content`: the answer.
-- `jobInput`: the ask as members saw it, with the options of a choice question.
-- `contributor`: the member who answered, as a portable `id` and a `displayName` when they have one. It never holds an email.
-- `job.title` and `artifact.createdAt` (a timestamp in milliseconds).
-- `artifact.attachments`: the files sent with the answer, when there are any.
+- `content`: the answer.
+- `contributor`: the member who answered, as a portable `id` and a `displayName` when their account has a name. It never holds an email.
+- `jobId` and `createdAt` (a timestamp in milliseconds).
+- `attachmentCount` and `attachmentByteSize` when the answer came with files.
 
-For more than a few dozen answers, do not read them one by one. Create a `jsonl` export of the workstream as `$export-accepted-artifacts` describes: one file holds every current answer. The export does not name the members, so tell the organizer that the names are missing, and read the answers one by one only for those whose name they need. It does not hold the ask either: read one answer with `artifact_get_for_validation` to get the `jobInput` and its option labels, which every answer to the same ask shares. An export stops at 1,000 answers. When the host cannot download the file, read as many answers as is reasonable and say how many of the total you read.
+Call `artifact_get_for_validation` with the `causeId` and the item's `id` only in three cases. Despite its name, it reads the accepted answers of a managed cause too.
+
+- The item is marked `contentOmitted: true`: the answer was too large for the list, so read it here, as `artifact.content`.
+- The item has files: `artifact.attachments` describes them (see Files below).
+- You need the ask itself: `jobInput` holds the ask as members saw it, with the options of a choice question, and `job.title` its title. Every answer to the same ask shares them, so one call is enough.
+
+When a list item carries `attachmentMetadataUnavailable: true`, `artifact_get_for_validation` fails for it: say that its files could not be read, and do not count it as having no files.
+
+When several items of a page come back `contentOmitted: true`, the answers are long: do not read them one by one. Create a `jsonl` export as `$export-accepted-artifacts` describes. It holds every answer in full, and each line names the member in `contributor`. Do the same to keep every answer in a file, for a spreadsheet or an archive. An export stops at 1,000 answers.
+
+## Who has not answered
+
+1. Call `cause_members_list` with the `causeId` and `limit: 50`, and follow `nextCursor` until `done` is true. Each item is a member of the cause: an `id`, a `displayName` when their account has a name, `joinedAt`, and `latestActivity` once their agent has picked up work in this cause.
+2. Remove every `id` that appears as `contributor.id` in the answers. The members left have not answered. Name them.
+3. `memberCount.count` is the most people the ask can reach, not the number who saw it: a member who joined after it was published, or who is held back by a limit, may never have been offered it. Say "not answered yet", never "ignored it".
+4. A member with no `latestActivity` has never had their agent pick anything up in this cause, so their agent may not be connected.
+5. When `memberCount.isCapped` is true the cause has more than 500 members: page the whole list for the exact number.
 
 ## Make sense of the answers
 
@@ -55,7 +70,7 @@ Then answer the organizer's question, not more:
 - For text answers and offers, list them with the member's name, in the member's words.
 - Group by `contributor.id`. One member can give several answers to an ask that wanted several, unless it limited members to one start, so when a member appears more than once say so, and do not count them as several people.
 - Say how many answers were wanted and how many are in, for example "7 of 12 answers, 5 yes and 2 no".
-- A member without a `displayName` is "a member". Never guess who they are, and do not show portable ids unless the organizer asks.
+- A member without a `displayName` has no name on their account: show their `id` so the organizer can tell them apart, and never guess who they are.
 
 ## Files
 
