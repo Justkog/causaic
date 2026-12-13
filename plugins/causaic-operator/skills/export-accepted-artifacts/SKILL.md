@@ -1,6 +1,6 @@
 ---
 name: export-accepted-artifacts
-description: Use the Causaic operator MCP to list accepted answers and submissions as metadata, or to download them all as one immutable file, either JSON lines or a ZIP bundle with the attached files. Trigger when an organizer wants every answer or every file of a campaign or an ask in one download, for a spreadsheet, an archive or further analysis. To read a handful of answers in the conversation, use read-causaic-answers.
+description: Use the Causaic operator MCP to list accepted answers and submissions with the member who gave each, or to download them all as one immutable file, either JSON lines or a ZIP bundle with the attached files. Trigger when an organizer wants every answer or every file of a campaign or an ask in one download, for a spreadsheet, an archive or further analysis. To read a handful of answers in the conversation, use read-causaic-answers.
 ---
 
 # Export accepted Causaic artifacts
@@ -15,12 +15,14 @@ The list and every export hold current answers only. An answer its member
 withdrew is left out, and an answer its member amended appears once, in its
 latest form. Members can do so while the ask is open, and nothing notifies
 the operator, so a list or an export describes the moment it was made. To read
-a handful of answers in the conversation, with the name of each member, use
-`$read-causaic-answers`; an export does not name the members.
+the answers in the conversation, use `$read-causaic-answers`.
 
 Start with `accepted_artifacts_list` when the operator needs to inspect what is
-accepted. The response contains metadata and references, never artifact
-content or filenames. When attachments exist it includes `attachmentCount`
+accepted. Each item names the member who gave it in `contributor` (a portable
+`id`, and `displayName` when their account has a name), and with
+`includeContent: true` it carries the answer in `content`, or
+`contentOmitted: true` when the answer is too large for the list. It never
+holds filenames. When attachments exist it includes `attachmentCount`
 and `attachmentByteSize`; both are omitted for JSON-only artifacts. Pages can be sparse after scope filtering; continue with the returned
 `nextCursor` until `done` is true.
 
@@ -28,6 +30,10 @@ For a file, choose `jsonl` for line-oriented JSON artifacts with ordered
 attachment descriptors, or `bundle` for a ZIP with `manifest.json`, canonical
 artifact JSON files, and verified attachment bytes. Bundles use portable IDs
 as archive paths and preserve original filenames only in the manifest.
+Exports use format version 2: each JSONL line and each manifest entry names
+the member who gave the answer in `contributor`, with a portable `id` and a
+`displayName` when their account had a name when the export was made. It
+never holds an email.
 Exports are limited to 1,000 artifacts, 110 MiB of source bytes, and 110 MiB
 of generated output. JSONL source accounting counts canonical JSON only;
 bundles also count attachment bytes. Call
