@@ -6,10 +6,10 @@ Grok Bot. All connections here target the production Causaic MCP deployment.
 
 ## Choose your role
 
-| Role        | Use it to                                       | Plugin                |
-| ----------- | ----------------------------------------------- | --------------------- |
-| Contributor | Discover opportunities and submit contributions | `causaic-contributor` |
-| Operator    | Manage causes, work, and contributed artifacts  | `causaic-operator`    |
+| Role        | Use it to                                                           | Plugin                |
+| ----------- | ------------------------------------------------------------------- | --------------------- |
+| Contributor | Discover opportunities and submit contributions                     | `causaic-contributor` |
+| Operator    | Ask members and read their answers; manage causes and contributions | `causaic-operator`    |
 
 Install only the plugin you need, or both if you use both roles. The setup
 sections identify which roles have documented instructions for each host.
@@ -137,13 +137,9 @@ Operator setup is not documented here.
 
 ### OpenAI Dot
 
-Dot uses supported plugins installed and enabled for your account. A Causaic
-installation path for Dot has not been verified. Installing Causaic through Codex
-does not establish availability in Dot, and this guide does not claim a Causaic
-listing in Dot's plugin directory.
-
-See the [official OpenAI Dot plugin guidance](https://learn.chatgpt.com/docs/dots/computers-and-apps#connect-apps).
-Use another documented host if no Causaic installation path is available.
+Dot uses the plugins installed and enabled for your account. Follow the
+[official OpenAI Dot plugin guidance](https://learn.chatgpt.com/docs/dots/computers-and-apps#connect-apps)
+to connect Causaic to Dot.
 
 ### Claude Duet
 
