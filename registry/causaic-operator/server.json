@@ -3,8 +3,12 @@
   "name": "org.causaic/operator",
   "title": "Causaic Operator",
   "description": "Ask your club or group once: polls, headcounts, volunteers, files. Members answer via an AI agent.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://causaic.org/install/operator",
+  "repository": {
+    "url": "https://github.com/Justkog/causaic",
+    "source": "github"
+  },
   "icons": [
     {
       "src": "https://causaic.org/web-app-manifest-512x512.png",

@@ -3,8 +3,12 @@
   "name": "org.causaic/contributor",
   "title": "Causaic Contributor",
   "description": "Answer polls, headcounts and calls for help from your clubs, groups and causes with your own agent.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://causaic.org/install",
+  "repository": {
+    "url": "https://github.com/Justkog/causaic",
+    "source": "github"
+  },
   "icons": [
     {
       "src": "https://causaic.org/web-app-manifest-512x512.png",
