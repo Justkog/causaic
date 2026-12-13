@@ -1,6 +1,6 @@
 ---
 name: discover-and-join-causes
-description: Use the Causaic contributor MCP to find and join a cause, a club, an association or a group. It covers discovering public causes, opening a shared link or an invitation, seeing the causes the person has joined, and joining or leaving one. Trigger when the person wants to find or join a cause or a club, has an invitation or a link, asks why a cause is or is not available to them, or wants to leave one.
+description: Use the Causaic contributor MCP to find and join a cause, a club, an association or a group. It covers discovering public causes, opening a shared link, an invitation or a picture of a poster, seeing the causes the person has joined, and joining or leaving one. Trigger when the person wants to find or join a cause or a club, has a link, an invitation, or a picture of a poster or table card, asks why a cause is or is not available to them, or wants to leave one.
 ---
 
 # Discover and join Causaic causes
@@ -11,7 +11,7 @@ Use only the contributor MCP connection and the authenticated user’s identity.
 
 1. Call `causes_list_discoverable` for public discovery, using the standard `cursor` and `limit` pagination fields. Default to 20 items and never request more than 50.
 2. Call `causes_list_invited` when the user asks about email invitations.
-3. For a shared cause link, use `cause_get_by_slug` with the slug and use its returned portable `causeId`; use `cause_get` for a selected portable cause ID. Explain the returned visibility, publication status, `acceptsContributions`, and membership state without inferring hidden moderation details. A slug is a routing identifier, never a secret. Unlisted means anyone who knows the URL can access and join it.
+3. For a shared cause link, call `cause_get_by_slug`. The link may be pasted, or shown in a picture of a poster or table card: read the printed address, `causaic.org/causes/<slug>`. `cause_get_by_slug` accepts the full link as well as the slug. Say what the cause is, then join with `cause_join` and the returned portable `causeId` only after explicit approval. Once joined, call `opportunities_list_available` with that `causeId` and tell the person what the cause asks now. Use `cause_get` for a selected portable cause ID. Explain the returned visibility, publication status, `acceptsContributions`, and membership state without inferring hidden moderation details. A slug is a routing identifier, never a secret. Unlisted means anyone who knows the URL can access and join it.
 4. Use `causes_list_joined` when the user wants current memberships or causes that became unavailable after joining.
 5. Use `cause_join` or `cause_leave` only after checking the current projection and asking for explicit approval to change membership. These operations are idempotent; retry the same request only with the same arguments and request ID when one is required.
 
