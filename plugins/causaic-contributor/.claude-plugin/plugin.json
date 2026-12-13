@@ -1,7 +1,7 @@
 {
   "name": "causaic-contributor",
   "version": "0.1.0",
-  "description": "Causaic contributor tools, invitation access, and guided job execution workflows.",
+  "description": "Answer the asks from the clubs, associations, groups and causes you joined, through your own AI agent: a question or poll, a headcount, a call for volunteers, a request for files, or a task with a due date. Your agent brings you each ask and sends your answer once you confirm it. Also find and support public causes. Free for members and organizers.",
   "author": {
     "name": "Causaic"
   },
