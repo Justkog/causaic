@@ -1,19 +1,19 @@
 {
   "name": "causaic-operator",
-  "version": "0.1.0+codex.20261213104437",
-  "description": "Causaic operator tools for visibility, invitations, publication, work management, artifact validation, and accepted-artifact exports.",
+  "version": "0.1.0+codex.20261213111444",
+  "description": "Ask the members of your club, association, team or group once and get their answers back in your agent: a question or poll, a headcount, a call for volunteers, a request for files, or a task with a due date. Members answer through their own AI agent with the causaic-contributor plugin. Free for organizers and members.",
   "author": {
     "name": "Causaic"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "Causaic Operator",
-    "shortDescription": "Manage causes, invitations, work, and exports.",
-    "longDescription": "Connects Codex to the Causaic operator MCP and provides guided cause visibility, email invitations, workflow, campaign, workstream, job-management, artifact-validation, and accepted-artifact export skills.",
+    "shortDescription": "Ask your club or group once and read the answers.",
+    "longDescription": "For organizers of clubs, associations, teams and groups, and for people who run a public cause. Set up a cause, bring members in with a link, a QR code, a poster or email invitations, then send asks: a question or poll, a headcount, a call for volunteers, a request for files, or a task with a due date. Each member's own AI agent, connected with the causaic-contributor plugin, brings them the ask. Their answers come back to you: who answered, the count per option, the offers of help and the files. Also covers campaigns, review of submissions and exports. Free for organizers and members.",
     "developerName": "Causaic",
     "category": "Productivity",
     "capabilities": [],
-    "defaultPrompt": "Use the Causaic operator tools to publish, operate, review, or export work."
+    "defaultPrompt": "Ask the members of my club a question with Causaic and show me who answered."
   },
   "mcpServers": {
     "causaic-operator": {

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "causaic-operator",
   "version": "0.1.0",
-  "description": "Causaic operator tools for visibility, invitations, publication, work management, artifact validation, and accepted-artifact exports.",
+  "description": "Ask the members of your club, association, team or group once and get their answers back in your agent: a question or poll, a headcount, a call for volunteers, a request for files, or a task with a due date. Members answer through their own AI agent with the causaic-contributor plugin. Free for organizers and members.",
   "author": {
     "name": "Causaic"
   }

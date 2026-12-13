@@ -3,12 +3,12 @@
   "owner": {
     "name": "Causaic"
   },
-  "description": "Causaic contributor and operator plugins.",
+  "description": "Ask a club, an association, a team or a group once and get the answers back: each member's own AI agent brings them the ask. One plugin for organizers, one for members and for people supporting public causes. Free.",
   "plugins": [
     {
       "name": "causaic-contributor",
       "source": "./plugins/causaic-contributor",
-      "description": "Causaic contributor tools.",
+      "description": "For members and supporters: answer the asks from the clubs, groups and causes you joined, and find public causes to support, through your own AI agent.",
       "version": "0.1.0",
       "author": {
         "name": "Causaic"
@@ -18,7 +18,7 @@
     {
       "name": "causaic-operator",
       "source": "./plugins/causaic-operator",
-      "description": "Causaic operator tools.",
+      "description": "For organizers: ask the members of your club, association, team or group once (a poll, a headcount, a call for volunteers, a request for files, a task with a due date) and get their answers back in your agent.",
       "version": "0.1.0",
       "author": {
         "name": "Causaic"

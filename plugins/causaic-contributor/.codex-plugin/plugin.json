@@ -1,19 +1,19 @@
 {
   "name": "causaic-contributor",
-  "version": "0.1.0+codex.20261213091303",
-  "description": "Causaic contributor tools, invitation access, and guided job execution workflows.",
+  "version": "0.1.0+codex.20261213111444",
+  "description": "Answer the asks from the clubs, associations, groups and causes you joined, through your own AI agent: a question or poll, a headcount, a call for volunteers, a request for files, or a task with a due date. Your agent brings you each ask and sends your answer once you confirm it. Also find and support public causes. Free for members and organizers.",
   "author": {
     "name": "Causaic"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "Causaic Contributor",
-    "shortDescription": "Discover, join, and execute Causaic work in production.",
-    "longDescription": "Connects Codex to the Causaic contributor MCP and provides guided cause discovery, invitation access, explicit membership, job execution, and contribution-history skills.",
+    "shortDescription": "Answer asks from your clubs, groups and causes.",
+    "longDescription": "For members of a club, an association, a team or a group, and for people who support a public cause. Join with a link or an invitation, or find a public cause. Your agent then shows you what your causes ask of you: a question or poll, a call for help, a request for files, or a longer contribution reserved for you until a due date. You answer in the conversation, you confirm the exact answer before anything is sent, and you can change or withdraw it while the ask is still open. Your past answers and contributions stay available to you. Free for members and organizers.",
     "developerName": "Causaic",
     "category": "Productivity",
     "capabilities": [],
-    "defaultPrompt": "Use the Causaic contributor tools to discover, execute, or review a contribution."
+    "defaultPrompt": "What are my clubs and causes asking of me on Causaic?"
   },
   "mcpServers": {
     "causaic-contributor": {
