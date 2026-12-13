@@ -7,7 +7,8 @@ import { validatePluginMarketplaces } from './validate-plugin-marketplaces.mjs';
 
 const repositoryRoot = path.resolve(import.meta.dirname, '..');
 const contributor = 'plugins/causaic-contributor';
-const skill = `${contributor}/skills/execute-causaic-job/SKILL.md`;
+const skillDirectory = `${contributor}/skills/execute-causaic-job`;
+const skill = `${skillDirectory}/SKILL.md`;
 
 async function fixture(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'causaic-plugin-test-'));
@@ -27,7 +28,7 @@ async function editJson(root, file, edit) {
   await writeFile(target, JSON.stringify(value));
 }
 
-test('both public packages expose all nine portable skills', async () => {
+test('both public packages expose all eleven portable skills', async () => {
   const skills = await validatePluginMarketplaces();
   assert.deepEqual(skills['causaic-contributor'], [
     'discover-and-join-causes',
@@ -40,6 +41,8 @@ test('both public packages expose all nine portable skills', async () => {
     'manage-causaic-campaigns',
     'manage-causaic-work',
     'publish-causaic-job',
+    'read-causaic-answers',
+    'start-a-causaic-cause',
     'validate-causaic-artifacts',
   ]);
 });
@@ -50,17 +53,23 @@ const consentFixtures = JSON.parse(
     'utf8',
   ),
 );
-for (const { scenario, tool, requiredInstructions } of consentFixtures) {
+// The skill is a router (SKILL.md) plus one reference file per path. An agent
+// reads only the files of its path, so each file a scenario names must hold
+// every instruction of that scenario by itself.
+for (const { scenario, tool, files, requiredInstructions } of consentFixtures) {
   test(`consent skill contract: ${scenario}`, async () => {
-    const instructions = await readFile(
-      path.join(repositoryRoot, skill),
-      'utf8',
-    );
-    for (const required of requiredInstructions) {
-      assert.ok(
-        instructions.includes(required),
-        `${tool}: missing ${required}`,
+    assert.ok(files.length > 0, `${scenario}: names no skill file`);
+    for (const file of files) {
+      const instructions = await readFile(
+        path.join(repositoryRoot, skillDirectory, file),
+        'utf8',
       );
+      for (const required of requiredInstructions) {
+        assert.ok(
+          instructions.includes(required),
+          `${tool}: ${file} is missing ${required}`,
+        );
+      }
     }
   });
 }

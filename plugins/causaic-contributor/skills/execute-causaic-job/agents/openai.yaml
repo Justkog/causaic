@@ -1,7 +1,7 @@
 interface:
   display_name: 'Execute a Causaic contribution'
-  short_description: 'Run a Causaic contribution through its safe MCP lifecycle.'
-  default_prompt: 'Use $execute-causaic-job to execute a Causaic contribution from discovery through completion.'
+  short_description: 'Answer an ask or take on a contribution for a cause.'
+  default_prompt: 'Use $execute-causaic-job to see what my causes ask of me and answer or contribute.'
 dependencies:
   tools:
     - type: 'mcp'

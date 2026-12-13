@@ -1,6 +1,6 @@
 interface:
   display_name: 'Discover and join Causaic causes'
-  short_description: 'Discover, inspect invitations, and join Causaic causes.'
+  short_description: 'Find, join, or leave a cause, a club, or a group.'
   default_prompt: 'Use $discover-and-join-causes to find, inspect, or explicitly join a Causaic cause.'
 dependencies:
   tools:

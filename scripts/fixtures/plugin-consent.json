@@ -1,37 +1,68 @@
 [
   {
-    "scenario": "start requires the user's actual decision",
+    "scenario": "standard start requires the person's actual decision",
     "tool": "opportunity_begin",
+    "files": ["references/standard.md"],
     "requiredInstructions": [
       "The first call must not acquire work.",
-      "the user’s `accept`, `decline`, or `cancel` decision",
+      "the person's `accept`, `decline`, or `cancel` decision",
       "Never manufacture consent.",
+      "Decline and cancel are terminal and must not execute the contribution."
+    ]
+  },
+  {
+    "scenario": "long start requires the person's actual decision",
+    "tool": "opportunity_begin",
+    "files": ["references/long.md"],
+    "requiredInstructions": [
+      "The first call must not acquire work.",
+      "the person's `accept`, `decline`, or `cancel` decision",
+      "never manufacture the decision or answer the prompt on their behalf",
       "Decline and cancel are terminal and must not execute the contribution."
     ]
   },
   {
     "scenario": "accepted start replays the original business request",
     "tool": "opportunity_begin",
+    "files": ["references/standard.md", "references/long.md"],
     "requiredInstructions": [
-      "retry the same `opportunity_begin` business request with `interactionResponse`",
+      "retry the same `opportunity_begin` business request with `interactionResponse`"
+    ]
+  },
+  {
+    "scenario": "a request ID is reused only for an identical retry",
+    "tool": "opportunity_begin / artifact_submit",
+    "files": ["SKILL.md"],
+    "requiredInstructions": [
       "Reuse a request ID only to retry identical arguments"
     ]
   },
   {
-    "scenario": "artifact submission uses the user's decision and unchanged arguments",
+    "scenario": "artifact submission uses the person's decision and unchanged arguments",
     "tool": "artifact_submit",
+    "files": ["SKILL.md"],
     "requiredInstructions": [
-      "Present the exact returned artifact proposal, including ordered attachment descriptors, to the user.",
+      "Present the exact returned artifact proposal to the person, including ordered attachment descriptors.",
       "retry the identical `artifact_submit` business request, including attachment order, with `interactionResponse`",
-      "the user’s `accept`, `decline`, or `cancel` decision",
+      "the person's `accept`, `decline`, or `cancel` decision",
+      "Never skip, assume, or manufacture that decision.",
       "Acceptance links the selected uploads, submits the artifact, consumes consent, and completes the contribution atomically.",
-      "Decline/cancel schedules cleanup only for the proposed uploads",
+      "Do not reuse a declined or cancelled submission request."
+    ]
+  },
+  {
+    "scenario": "a declined or cancelled submission cleans up only its own uploads",
+    "tool": "artifact_submit",
+    "files": ["references/files.md"],
+    "requiredInstructions": [
+      "A declined or cancelled submission schedules cleanup only for the proposed uploads",
       "Do not reuse declined or cancelled submission requests."
     ]
   },
   {
     "scenario": "host consent UI is not assumed from fallback decisions",
     "tool": "opportunity_begin / artifact_submit",
+    "files": ["SKILL.md"],
     "requiredInstructions": [
       "Do not claim that agent-reported fallback consent proves a host displayed a consent interface."
     ]

@@ -1,6 +1,6 @@
 ---
 name: discover-and-join-causes
-description: Use the Causaic contributor MCP to discover public causes, inspect invitation access, view joined causes, and join or leave causes. Trigger when a user wants to find a cause, use an invitation or shared link, understand why a cause is or is not available, or manage contributor membership.
+description: Use the Causaic contributor MCP to find and join a cause, a club, an association or a group. It covers discovering public causes, opening a shared link or an invitation, seeing the causes the person has joined, and joining or leaving one. Trigger when the person wants to find or join a cause or a club, has an invitation or a link, asks why a cause is or is not available to them, or wants to leave one.
 ---
 
 # Discover and join Causaic causes
