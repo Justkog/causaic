@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "org.causaic/contributor",
+  "title": "Causaic Contributor",
+  "description": "Answer polls, headcounts and calls for help from your clubs, groups and causes with your own agent.",
+  "version": "0.1.0",
+  "websiteUrl": "https://causaic.org/install",
+  "icons": [
+    {
+      "src": "https://causaic.org/web-app-manifest-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.causaic.org/mcp/contributor"
+    }
+  ]
+}
